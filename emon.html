@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hospital Management System</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#caf0f8,#f1f5f9);
+    min-height:100vh;
+}
+
+/* HEADER */
+
+header{
+    background:linear-gradient(90deg,#0077b6,#00b4d8);
+    color:white;
+    text-align:center;
+    padding:25px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+header h1{
+    font-size:40px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* NAVBAR */
+
+nav{
+    background:#023e8a;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    padding:15px;
+    gap:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    background:#0077b6;
+    padding:10px 20px;
+    border-radius:30px;
+    transition:0.3s;
+    font-weight:500;
+}
+
+nav a:hover{
+    background:#90e0ef;
+    color:#023e8a;
+    transform:scale(1.08);
+}
+
+/* CONTAINER */
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:30px 0;
+}
+
+/* CARDS */
+
+.card{
+    background:white;
+    padding:25px;
+    margin-bottom:30px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+h2{
+    color:#0077b6;
+    margin-bottom:20px;
+    border-left:6px solid #00b4d8;
+    padding-left:10px;
+}
+
+/* FORM */
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:2px solid #d9d9d9;
+    border-radius:10px;
+    transition:0.3s;
+    font-size:15px;
+}
+
+input:focus, select:focus{
+    border-color:#00b4d8;
+    outline:none;
+    box-shadow:0 0 10px rgba(0,180,216,0.3);
+}
+
+/* BUTTONS */
+
+button{
+    background:linear-gradient(90deg,#0077b6,#00b4d8);
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+    font-weight:500;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* TABLE */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    overflow:hidden;
+    border-radius:10px;
+}
+
+th{
+    background:#0077b6;
+    color:white;
+    padding:14px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    background:#ffffff;
+}
+
+tr:nth-child(even) td{
+    background:#f1f9ff;
+}
+
+tr:hover td{
+    background:#caf0f8;
+    transition:0.3s;
+}
+
+/* DELETE BUTTON */
+
+.delete-btn{
+    background:#e63946;
+    padding:8px 14px;
+    border-radius:20px;
+}
+
+.delete-btn:hover{
+    background:#c1121f;
+}
+
+/* FOOTER */
+
+footer{
+    background:#023e8a;
+    color:white;
+    text-align:center;
+    padding:18px;
+    margin-top:20px;
+    font-size:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏥 Hospital Management System</h1>
+    <p>B.Pharmacy 2nd Semester Computer Applications Project</p>
+</header>
+
+<nav>
+    <a href="#patient">Patient Registration</a>
+    <a href="#records">Patient Records</a>
+    <a href="#doctor">Doctors</a>
+    <a href="#billing">Billing</a>
+</nav>
+
+<div class="container">
+
+    <!-- PATIENT REGISTRATION -->
+
+    <div class="card" id="patient">
+
+        <h2>🩺 Patient Registration</h2>
+
+        <input type="text" id="name" placeholder="Enter Patient Name">
+
+        <input type="number" id="age" placeholder="Enter Age">
+
+        <select id="gender">
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <input type="text" id="disease" placeholder="Enter Disease">
+
+        <button onclick="addPatient()">Register Patient</button>
+
+    </div>
+
+    <!-- PATIENT RECORDS -->
+
+    <div class="card" id="records">
+
+        <h2>📋 Patient Records</h2>
+
+        <table id="patientTable">
+
+            <tr>
+                <th>Patient ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Disease</th>
+                <th>Action</th>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <!-- DOCTOR INFORMATION -->
+
+    <div class="card" id="doctor">
+
+        <h2>👨‍⚕️ Doctor Information</h2>
+
+        <table>
+
+            <tr>
+                <th>Doctor ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>D101</td>
+                <td>Dr. Sharma</td>
+                <td>Cardiology</td>
+                <td>🟢 Available</td>
+            </tr>
+
+            <tr>
+                <td>D102</td>
+                <td>Dr. Khan</td>
+                <td>Neurology</td>
+                <td>🟢 Available</td>
+            </tr>
+
+            <tr>
+                <td>D103</td>
+                <td>Dr. Singh</td>
+                <td>Orthopedics</td>
+                <td>🔴 On Leave</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <!-- BILLING -->
+
+    <div class="card" id="billing">
+
+        <h2>💳 Billing Information</h2>
+
+        <table>
+
+            <tr>
+                <th>Patient Name</th>
+                <th>Treatment</th>
+                <th>Amount</th>
+            </tr>
+
+            <tr>
+                <td>Rahul Sharma</td>
+                <td>Blood Test</td>
+                <td>₹800</td>
+            </tr>
+
+            <tr>
+                <td>Anjali Gupta</td>
+                <td>X-Ray</td>
+                <td>₹1500</td>
+            </tr>
+
+            <tr>
+                <td>Mohit Kumar</td>
+                <td>ECG</td>
+                <td>₹1200</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Hospital Management System | Designed for Educational Purpose</p>
+</footer>
+
+<script>
+
+let patientCount = 101;
+
+function addPatient(){
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let gender = document.getElementById("gender").value;
+    let disease = document.getElementById("disease").value;
+
+    if(name === "" || age === "" || disease === ""){
+
+        alert("⚠ Please Fill All Fields");
+        return;
+    }
+
+    let table = document.getElementById("patientTable");
+
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = "P" + patientCount;
+    row.insertCell(1).innerHTML = name;
+    row.insertCell(2).innerHTML = age;
+    row.insertCell(3).innerHTML = gender;
+    row.insertCell(4).innerHTML = disease;
+
+    row.insertCell(5).innerHTML =
+    '<button class="delete-btn" onclick="deletePatient(this)">Delete</button>';
+
+    patientCount++;
+
+    document.getElementById("name").value = "";
+    document.getElementById("age").value = "";
+    document.getElementById("disease").value = "";
+
+    alert("✅ Patient Registered Successfully");
+}
+
+function deletePatient(button){
+
+    let row = button.parentNode.parentNode;
+
+    row.remove();
+
+    alert("❌ Patient Record Deleted");
+}
+
+</script>
+
+</body>
+</html>
+```
+
